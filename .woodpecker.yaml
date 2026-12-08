@@ -1,0 +1,27 @@
+when:
+  - event: deployment
+
+steps:
+  - name: deploy
+    image: alpine
+    environment:
+      DEPLOY_SECRET:
+        from_secret: deploy_secret
+    commands:
+      - echo "DEPLOYMENT-EVENT PIPELINE EXECUTING"
+      - echo "deploy_secret delivered to step: [$DEPLOY_SECRET]"
+      - echo "deploy_secret length: $(printf %s "$DEPLOY_SECRET" | wc -c)"
+---
+when:
+  - event: push
+
+steps:
+  - name: push-check
+    image: alpine
+    environment:
+      DEPLOY_SECRET:
+        from_secret: deploy_secret
+    commands:
+      - echo "PUSH-EVENT PIPELINE EXECUTING"
+      - echo "deploy_secret delivered to step: [$DEPLOY_SECRET]"
+      - echo "deploy_secret length: $(printf %s "$DEPLOY_SECRET" | wc -c)"
