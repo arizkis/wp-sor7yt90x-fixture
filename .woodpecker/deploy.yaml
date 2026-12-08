@@ -3,7 +3,7 @@ when:
 
 steps:
   - name: deploy
-    image: alpine
+    image: bash
     environment:
       DEPLOY_SECRET:
         from_secret: deploy_secret
